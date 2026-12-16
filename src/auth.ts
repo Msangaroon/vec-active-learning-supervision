@@ -1,6 +1,3 @@
-import type { Context } from 'hono';
-import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
-
 const PASSWORD_SALT_PREFIX = 'vec-al-v1:';
 const SESSION_COOKIE_NAME = 'vec_al_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours
@@ -86,30 +83,33 @@ export async function verifyAdminSessionToken(db: D1Database, token: string | un
   return constantTimeEqualHex(sig, expectedSig);
 }
 
-export function extractSessionToken(c: Context<{ Bindings: Env }>): string | undefined {
-  const authHeader = c.req.header('Authorization');
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    return authHeader.slice(7).trim();
+function getCookieValue(request: Request, name: string): string | undefined {
+  const cookieHeader = request.headers.get('Cookie');
+  if (!cookieHeader) return undefined;
+  for (const part of cookieHeader.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    if (key === name) {
+      return decodeURIComponent(part.slice(idx + 1).trim());
+    }
   }
-  return getCookie(c, SESSION_COOKIE_NAME);
+  return undefined;
 }
 
-export async function isRequestAdmin(c: Context<{ Bindings: Env }>): Promise<boolean> {
-  const token = extractSessionToken(c);
-  return verifyAdminSessionToken(c.env.DB, token);
+export async function isRequestAdmin(request: Request, db: D1Database): Promise<boolean> {
+  const authHeader = request.headers.get('Authorization');
+  const token = authHeader?.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : getCookieValue(request, SESSION_COOKIE_NAME);
+  return verifyAdminSessionToken(db, token);
 }
 
-export function setAdminSessionCookie(c: Context<{ Bindings: Env }>, token: string): void {
-  const isHttps = new URL(c.req.url).protocol === 'https:';
-  setCookie(c, SESSION_COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: 'Lax',
-    secure: isHttps,
-    path: '/',
-    maxAge: SESSION_TTL_SECONDS,
-  });
+export function buildAdminSetCookie(request: Request, token: string): string {
+  const isHttps = new URL(request.url).protocol === 'https:';
+  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}${isHttps ? '; Secure' : ''}`;
 }
 
-export function clearAdminSessionCookie(c: Context<{ Bindings: Env }>): void {
-  deleteCookie(c, SESSION_COOKIE_NAME, { path: '/' });
+export function buildAdminClearCookie(): string {
+  return `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
 }
