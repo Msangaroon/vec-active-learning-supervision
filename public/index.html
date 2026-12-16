@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบนิเทศติดตามกระบวนการจัดกิจกรรมการเรียนรู้แบบ Active Learning ครูอาชีวศึกษา</title>
+  <meta name="description" content="ระบบนิเทศติดตามและประเมินผลกระบวนการจัดกิจกรรมการเรียนรู้แบบ Active Learning สำหรับครูอาชีวศึกษา พร้อมระบบวิเคราะห์ข้อมูล รายงานผล และจัดการฐานข้อมูลหลังบ้าน" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" role="button" tabindex="0">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="header-system-title">นิเทศติดตาม Active Learning</span>
+          <span class="brand-subtitle" id="header-org-name">อาชีวศึกษา • ระบบนิเทศการจัดการเรียนรู้</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <button class="nav-btn active" data-view="overview" id="nav-overview">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>ภาพรวม</span>
+        </button>
+        <button class="nav-btn" data-view="supervise" id="nav-supervise">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>บันทึกการนิเทศ</span>
+        </button>
+        <button class="nav-btn" data-view="records" id="nav-records">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>ทะเบียนผลนิเทศ</span>
+        </button>
+        <button class="nav-btn hidden" data-view="admin" id="nav-admin">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>จัดการหลังบ้าน</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="btn-admin-auth">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>เข้าสู่ระบบ Admin</span>
+        </button>
+        <div class="admin-pill hidden" id="admin-session-bar">
+          <span class="admin-badge">Admin</span>
+          <button class="btn btn-ghost btn-sm" id="btn-admin-logout" title="ออกจากระบบ Admin">ออกจากระบบ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container no-print">
+    <!-- VIEW 1: OVERVIEW -->
+    <section id="view-overview" class="view-section">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">ระบบนิเทศติดตามการจัดกิจกรรมการเรียนรู้แบบ Active Learning</h1>
+          <p class="page-lead">ติดตาม พัฒนา และประเมินกระบวนการจัดการเรียนรู้ฐานสมรรถนะของครูอาชีวศึกษาอย่างเป็นระบบ</p>
+        </div>
+        <div class="page-head-actions">
+          <select id="overview-term-filter" class="select-input" aria-label="กรองตามภาคเรียน">
+            <option value="">ทุกภาคเรียน</option>
+          </select>
+          <select id="overview-dept-filter" class="select-input" aria-label="กรองตามแผนกวิชา">
+            <option value="">ทุกแผนกวิชา</option>
+          </select>
+          <button class="btn btn-primary" id="btn-quick-new-supervision">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>บันทึกการนิเทศใหม่</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Metrics -->
+      <div class="kpi-grid" id="overview-kpis">
+        <article class="kpi-card">
+          <span class="kpi-label">การนิเทศทั้งหมด</span>
+          <div class="kpi-value" id="kpi-total">0</div>
+          <span class="kpi-meta" id="kpi-total-sub">ครั้งในระบบฐานข้อมูล SQL</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">คะแนนเฉลี่ยรวม</span>
+          <div class="kpi-value"><span id="kpi-avg">0.00</span><small>/ 5.00</small></div>
+          <span class="kpi-meta" id="kpi-quality">ระดับคุณภาพ: -</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">ครูที่ได้รับการนิเทศ</span>
+          <div class="kpi-value"><span id="kpi-teachers">0</span><small id="kpi-teachers-total">/ 0 คน</small></div>
+          <span class="kpi-meta" id="kpi-coverage">ความครอบคลุม 0%</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">ผ่านเกณฑ์ / ติดตามเสร็จสิ้น</span>
+          <div class="kpi-value"><span id="kpi-completed">0</span><small id="kpi-completed-pct">0%</small></div>
+          <span class="kpi-meta" id="kpi-pending-count">รอติดตามผล 0 รายการ</span>
+        </article>
+      </div>
+
+      <!-- Analytics Grid -->
+      <div class="analytics-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">คะแนนเฉลี่ยตามองค์ประกอบ Active Learning (4 ด้าน)</h2>
+              <p class="panel-subtitle">เทียบระดับคุณภาพเต็ม 5.00 คะแนน จากแบบนิเทศทั้งหมดที่กรอง</p>
+            </div>
+          </div>
+          <div id="chart-domains" class="bar-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">ผลคะแนนเฉลี่ยแยกตามแผนกวิชา</h2>
+              <p class="panel-subtitle">เปรียบเทียบผลการนิเทศรายแผนกวิชาและจำนวนครั้งที่นิเทศ</p>
+            </div>
+          </div>
+          <div id="chart-departments" class="bar-list"></div>
+        </section>
+      </div>
+
+      <!-- Active Learning Methods & Recent Records -->
+      <div class="analytics-grid analytics-grid-wide">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">รายการนิเทศติดตามล่าสุด</h2>
+              <p class="panel-subtitle">คลิกเพื่อดูรายงานผลฉบับเต็มหรือพิมพ์แบบนิเทศ</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-see-all-records">ดูทั้งหมด →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่ / ครั้งที่</th>
+                  <th>ครูผู้รับการนิเทศ</th>
+                  <th>รายวิชา / แผนก</th>
+                  <th class="text-right">คะแนนเฉลี่ย</th>
+                  <th>สถานะติดตาม</th>
+                  <th class="text-right">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="recent-supervisions-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">รูปแบบ Active Learning ที่นิยมใช้</h2>
+              <p class="panel-subtitle">ความถี่ของเทคนิคการสอนที่ครูอาชีวศึกษานำมาจัดกิจกรรม</p>
+            </div>
+          </div>
+          <div id="chart-methods" class="method-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SUPERVISION FORM -->
+    <section id="view-supervise" class="view-section hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="form-page-title">บันทึกแบบนิเทศการจัดการเรียนรู้แบบ Active Learning</h1>
+          <p class="page-lead">กรอกข้อมูลการจัดการเรียนรู้ ประเมินเกณฑ์ 5 ระดับ และบันทึกข้อเสนอแนะเพื่อพัฒนาต่อเนื่อง</p>
+        </div>
+        <div class="page-head-actions">
+          <button class="btn btn-outline hidden" id="btn-cancel-edit-supervision">ยกเลิกการแก้ไข</button>
+        </div>
+      </div>
+
+      <form id="supervision-form" class="form-layout">
+        <input type="hidden" id="sup-id" value="" />
+
+        <!-- Section 1: Context -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">ตอนที่ 1 ข้อมูลทั่วไปและบริบทการจัดการเรียนรู้</h2>
+              <p class="panel-subtitle">ระบุข้อมูลครูผู้รับการนิเทศ ผู้นิเทศ รายวิชา และเทคนิค Active Learning</p>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-3">
+            <div class="field">
+              <label for="sup-term">ภาคเรียน / ปีการศึกษา *</label>
+              <select id="sup-term" required></select>
+            </div>
+            <div class="field">
+              <label for="sup-date">วันที่นิเทศ *</label>
+              <input type="date" id="sup-date" required />
+            </div>
+            <div class="field">
+              <label for="sup-round">ครั้งที่นิเทศ *</label>
+              <select id="sup-round" required>
+                <option value="1">ครั้งที่ 1 (นิเทศต้นภาคเรียน)</option>
+                <option value="2">ครั้งที่ 2 (นิเทศติดตามระหว่างภาค)</option>
+                <option value="3">ครั้งที่ 3 (นิเทศสรุปผล/ขยายผล)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sup-teacher">ครูผู้รับการนิเทศ *</label>
+              <select id="sup-teacher" required></select>
+            </div>
+            <div class="field">
+              <label for="sup-supervisor">ผู้นิเทศ / ศึกษานิเทศก์ *</label>
+              <select id="sup-supervisor" required></select>
+            </div>
+            <div class="field">
+              <label for="sup-class-level">ระดับชั้น *</label>
+              <select id="sup-class-level" required>
+                <option value="ปวช.1">ปวช.1</option>
+                <option value="ปวช.2">ปวช.2</option>
+                <option value="ปวช.3">ปวช.3</option>
+                <option value="ปวส.1">ปวส.1</option>
+                <option value="ปวส.2">ปวส.2</option>
+                <option value="ปริญญาตรี (ทล.บ.)">ปริญญาตรี (ทล.บ.)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sup-course-code">รหัสวิชา *</label>
+              <input type="text" id="sup-course-code" placeholder="เช่น 20101-2001" required />
+            </div>
+            <div class="field">
+              <label for="sup-course-name">ชื่อรายวิชา *</label>
+              <input type="text" id="sup-course-name" placeholder="เช่น งานเครื่องยนต์แก๊สโซลีน" required />
+            </div>
+            <div class="field">
+              <label for="sup-students">จำนวนผู้เรียน (คน) *</label>
+              <input type="number" id="sup-students" min="1" max="200" value="28" required />
+            </div>
+          </div>
+
+          <div class="field mt-16">
+            <label for="sup-topic">หน่วยการเรียนรู้ / เรื่องที่จัดกิจกรรมการเรียนรู้ *</label>
+            <input type="text" id="sup-topic" placeholder="เช่น การวิเคราะห์และแก้ปัญหาระบบจุดระเบิดด้วยเครื่องมือวิเคราะห์" required />
+          </div>
+
+          <div class="field mt-16">
+            <label>รูปแบบ / เทคนิค Active Learning ที่ใช้ (เลือกได้มากกว่า 1 ข้อ)</label>
+            <div class="chip-group" id="sup-methods-group"></div>
+          </div>
+        </section>
+
+        <!-- Section 2: Rubric Evaluation -->
+        <section class="panel">
+          <div class="panel-header rubric-header">
+            <div>
+              <h2 class="panel-title">ตอนที่ 2 แบบประเมินกระบวนการจัดกิจกรรมการเรียนรู้แบบ Active Learning</h2>
+              <p class="panel-subtitle">เกณฑ์คะแนน: 5 = ดีเยี่ยม • 4 = ดีมาก • 3 = ดี • 2 = พอใช้ • 1 = ควรปรับปรุง</p>
+            </div>
+            <div class="live-score-box" aria-live="polite">
+              <div>
+                <span class="live-score-label">คะแนนเฉลี่ย</span>
+                <strong class="live-score-num" id="live-avg-score">0.00</strong>
+              </div>
+              <div class="live-score-divider"></div>
+              <div>
+                <span class="live-score-label">คะแนนรวม</span>
+                <strong class="live-score-sub" id="live-total-score">0 / 60</strong>
+              </div>
+              <span class="quality-badge" id="live-quality-badge">รอประเมิน</span>
+            </div>
+          </div>
+
+          <div class="rubric-quick-bar">
+            <span>กำหนดคะแนนรวดเร็ว:</span>
+            <button type="button" class="btn btn-ghost btn-xs" data-quick-score="5">ให้ 5 ทุกข้อ</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-quick-score="4">ให้ 4 ทุกข้อ</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-quick-score="3">ให้ 3 ทุกข้อ</button>
+          </div>
+
+          <div id="rubric-container" class="rubric-domains"></div>
+        </section>
+
+        <!-- Section 3: Qualitative Feedback & Follow-up -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">ตอนที่ 3 ข้อค้นพบ ข้อเสนอแนะ และการติดตามผล (Coaching & Follow-up)</h2>
+              <p class="panel-subtitle">บันทึกจุดเด่น ประเด็นพัฒนา และแผนการนิเทศติดตามต่อเนื่อง</p>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="sup-strengths">จุดเด่น / แบบอย่างที่ดีที่พบ (Strengths)</label>
+              <textarea id="sup-strengths" rows="3" placeholder="ระบุพฤติกรรมการสอนหรือกิจกรรมที่ผู้เรียนมีส่วนร่วมได้ดีเด่น..."></textarea>
+            </div>
+            <div class="field">
+              <label for="sup-improvements">ประเด็นที่ควรพัฒนา (Areas for Improvement)</label>
+              <textarea id="sup-improvements" rows="3" placeholder="ระบุสิ่งที่ควรปรับปรุงในขั้นนำ ขั้นสอน สื่อ หรือการวัดผล..."></textarea>
+            </div>
+            <div class="field">
+              <label for="sup-recommendations">ข้อเสนอแนะเชิงสร้างสรรค์จากผู้นิเทศ</label>
+              <textarea id="sup-recommendations" rows="3" placeholder="แนวทางโค้ชชิ่งหรือเทคนิค Active Learning เพิ่มเติมที่แนะนำ..."></textarea>
+            </div>
+            <div class="field">
+              <label for="sup-followup-plan">แนวทางการติดตามผล / การพัฒนาต่อเนื่อง</label>
+              <textarea id="sup-followup-plan" rows="3" placeholder="กำหนดเป้าหมายการติดตามในครั้งถัดไปหรือกิจกรรม PLC..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-3 mt-16">
+            <div class="field">
+              <label for="sup-followup-status">สถานะการติดตามผล</label>
+              <select id="sup-followup-status">
+                <option value="รอติดตามผล">รอติดตามผล</option>
+                <option value="กำลังพัฒนา">กำลังพัฒนา</option>
+                <option value="ผ่านเกณฑ์/เสร็จสิ้น">ผ่านเกณฑ์/เสร็จสิ้น</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sup-followup-date">วันที่นัดติดตามผล (ถ้ามี)</label>
+              <input type="date" id="sup-followup-date" />
+            </div>
+            <div class="field">
+              <label for="sup-followup-notes">บันทึกผลการติดตาม</label>
+              <input type="text" id="sup-followup-notes" placeholder="สรุปความก้าวหน้าหลังการนิเทศ..." />
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" class="btn btn-outline" id="btn-reset-supervision-form">ล้างข้อมูลฟอร์ม</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-supervision">
+              บันทึกผลการนิเทศลงฐานข้อมูล
+            </button>
+          </div>
+        </section>
+      </form>
+    </section>
+
+    <!-- VIEW 3: RECORDS -->
+    <section id="view-records" class="view-section hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">ทะเบียนและรายงานผลการนิเทศติดตาม</h1>
+          <p class="page-lead">ค้นหา กรองข้อมูล ดูรายละเอียดแบบนิเทศ พิมพ์เอกสารราชการ และส่งออกไฟล์ CSV</p>
+        </div>
+        <div class="page-head-actions">
+          <button class="btn btn-outline" id="btn-export-csv">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>ส่งออก CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="filter-bar">
+          <input type="search" id="rec-search" class="search-input" placeholder="ค้นหาชื่อครู รหัสวิชา ชื่อรายวิชา หรือเรื่องที่สอน..." />
+          <select id="rec-term-filter" class="select-input"><option value="">ทุกภาคเรียน</option></select>
+          <select id="rec-dept-filter" class="select-input"><option value="">ทุกแผนกวิชา</option></select>
+          <select id="rec-status-filter" class="select-input">
+            <option value="">ทุกสถานะติดตาม</option>
+            <option value="รอติดตามผล">รอติดตามผล</option>
+            <option value="กำลังพัฒนา">กำลังพัฒนา</option>
+            <option value="ผ่านเกณฑ์/เสร็จสิ้น">ผ่านเกณฑ์/เสร็จสิ้น</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>วันที่ / ครั้งที่</th>
+                <th>ครูผู้รับการนิเทศ</th>
+                <th>แผนก / วิทยาลัย</th>
+                <th>รายวิชาและเรื่องที่สอน</th>
+                <th>ผู้นิเทศ</th>
+                <th class="text-right">คะแนนเฉลี่ย</th>
+                <th>สถานะ</th>
+                <th class="text-right">ดำเนินการ</th>
+              </tr>
+            </thead>
+            <tbody id="records-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 4: ADMIN CONSOLE -->
+    <section id="view-admin" class="view-section hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">ระบบจัดการหลังบ้าน (Admin Console)</h1>
+          <p class="page-lead">เพิ่ม แก้ไข และลบข้อมูลทั้งหมดในฐานข้อมูล SQL อย่างครบวงจร</p>
+        </div>
+        <div class="page-head-actions">
+          <span class="status-tag status-done">สิทธิ์ผู้ดูแลระบบเปิดใช้งาน</span>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" data-admin-tab="supervisions">ผลนิเทศติดตาม</button>
+        <button class="admin-tab" data-admin-tab="teachers">ครูผู้รับการนิเทศ</button>
+        <button class="admin-tab" data-admin-tab="supervisors">ผู้นิเทศ</button>
+        <button class="admin-tab" data-admin-tab="org">แผนกวิชาและสถานศึกษา</button>
+        <button class="admin-tab" data-admin-tab="criteria">เกณฑ์และตัวชี้วัด</button>
+        <button class="admin-tab" data-admin-tab="settings">ภาคเรียนและตั้งค่าระบบ</button>
+      </div>
+
+      <div id="admin-tab-content" class="admin-content"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: Admin Login -->
+  <div class="modal-backdrop hidden no-print" id="modal-admin-login" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="login-modal-title">เข้าสู่ระบบผู้ดูแลระบบ (Admin)</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-admin-login" aria-label="ปิด">✕</button>
+      </div>
+      <form id="admin-login-form" class="modal-body">
+        <p class="modal-desc">กรอกรหัสผ่านผู้ดูแลระบบเพื่อเข้าจัดการ เพิ่ม แก้ไข และลบข้อมูลในระบบหลังบ้าน</p>
+        <div class="field">
+          <label for="admin-password-input">รหัสผ่านผู้ดูแลระบบ</label>
+          <input type="password" id="admin-password-input" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required />
+        </div>
+        <p class="form-error hidden" id="admin-login-error"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-admin-login">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-login">เข้าสู่ระบบ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Supervision Detail & Print View -->
+  <div class="modal-backdrop hidden" id="modal-supervision-detail" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-card modal-xl">
+      <div class="modal-header no-print">
+        <h3 id="detail-modal-title">รายงานผลการนิเทศการจัดการเรียนรู้แบบ Active Learning</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-print-report">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>พิมพ์รายงาน</span>
+          </button>
+          <button type="button" class="icon-btn" data-close-modal="modal-supervision-detail" aria-label="ปิด">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="supervision-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Generic Admin Form -->
+  <div class="modal-backdrop hidden no-print" id="modal-admin-editor" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h3 id="editor-modal-title">จัดการข้อมูล</h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-admin-editor" aria-label="ปิด">✕</button>
+      </div>
+      <form id="admin-editor-form" class="modal-body"></form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
