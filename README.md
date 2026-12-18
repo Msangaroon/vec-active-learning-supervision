@@ -4,6 +4,7 @@
 
 - **ลิงก์ใช้งานจริง (Cloudflare Workers):** https://vec-active-learning.msangaroon-vec.workers.dev
 - **รหัสผ่านผู้ดูแลระบบเริ่มต้น (Admin):** `1234` (สามารถเปลี่ยนได้ในเมนู จัดการหลังบ้าน > ภาคเรียนและตั้งค่าระบบ)
+- **คู่มือการใช้งานระบบ:** [docs/USER_MANUAL.md](./docs/USER_MANUAL.md)
 
 ## ความสามารถหลักของระบบ
 
